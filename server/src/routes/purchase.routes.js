@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import { authenticate,requireActiveMembership } from '../middlewares/auth.middleware.js';
+import { requirePermission } from '../middlewares/authorize.middleware.js';
+import { requireCompanyContext,rejectClientCompanyOverride } from '../middlewares/tenant.middleware.js';
+import { validateRequest } from '../middlewares/validate.middleware.js';
+import { createPurchaseHandler,fetchPurchase,fetchPurchases,fetchPurchasesOverview,receivePurchaseHandler,recordPurchasePaymentHandler,updatePurchaseStatusHandler } from '../controllers/purchase.controller.js';
+import { createPurchaseValidator,listPurchasesValidator,purchaseIdParamValidator,receivePurchaseValidator,recordPurchasePaymentValidator,updatePurchaseStatusValidator } from '../validators/purchase.validator.js';
+const router=Router();
+router.use(authenticate,requireActiveMembership,requireCompanyContext,rejectClientCompanyOverride);
+router.get('/overview',requirePermission('purchases:read'),fetchPurchasesOverview);
+router.get('/',requirePermission('purchases:read'),listPurchasesValidator,validateRequest,fetchPurchases);
+router.post('/',requirePermission('purchases:create'),createPurchaseValidator,validateRequest,createPurchaseHandler);
+router.get('/:id',requirePermission('purchases:read'),purchaseIdParamValidator,validateRequest,fetchPurchase);
+router.patch('/:id/status',requirePermission('purchases:update'),updatePurchaseStatusValidator,validateRequest,updatePurchaseStatusHandler);
+router.post('/:id/receive',requirePermission('purchases:update'),receivePurchaseValidator,validateRequest,receivePurchaseHandler);
+router.post('/:id/payments',requirePermission('purchases:update'),recordPurchasePaymentValidator,validateRequest,recordPurchasePaymentHandler);
+export default router;

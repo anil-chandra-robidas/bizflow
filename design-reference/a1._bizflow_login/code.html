@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1. BizFlow — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#3730A3',
+        'sidebar': '#111827',
+        'on-sidebar': '#F8FAFC',
+        'on-sidebar-muted': '#94A3B8',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-variant': '#64748B',
+        'outline': '#E2E8F0',
+        'success': '#12853D',
+        'success-text': '#15803D',
+        'success-bg': '#DCFCE7',
+        'warning': '#A06707',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'danger': '#DC2626',
+        'danger-bg': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Brand Panel -->
+    <aside class="hidden lg:flex lg:col-span-5 bg-sidebar text-on-sidebar p-12 flex-col justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+        </span>
+        <div>
+          <div class="font-headline text-title-lg text-on-sidebar">BizFlow</div>
+          <div class="font-label text-label-sm text-on-sidebar-muted">Enterprise ERP</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 max-w-md">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-sidebar">
+          Simplify Business. Amplify Growth.
+        </h1>
+        <p class="font-body text-body-lg text-on-sidebar-muted text-pretty">
+          Manage inventory, sales, purchasing, finance, and team operations from one unified enterprise workspace built for growing SMBs.
+        </p>
+        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-on-sidebar-muted/20">
+          <div>
+            <div class="font-headline text-headline-md text-on-sidebar tabular-nums">99.98%</div>
+            <div class="font-body text-body-md text-on-sidebar-muted">Platform Uptime</div>
+          </div>
+          <div>
+            <div class="font-headline text-headline-md text-on-sidebar tabular-nums">2,400+</div>
+            <div class="font-body text-body-md text-on-sidebar-muted">Active Businesses</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-label text-label-sm text-on-sidebar-muted">© 2026 BizFlow Systems Inc. All rights reserved.</p>
+    </aside>
+
+    <!-- Right Sign-In Form -->
+    <main class="lg:col-span-7 flex items-center justify-center px-6 py-12">
+      <div class="w-full max-w-md bg-surface-container border border-outline rounded-lg p-8 shadow-sm flex flex-col gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sign in to BizFlow</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Enter your workspace credentials to continue.</p>
+        </div>
+
+        <form id="bizflow-login-form" class="flex flex-col gap-5" novalidate>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Work email</span>
+            <input id="login-email" type="email" required value="sarah.jenkins@northstar-erp.com" placeholder="you@company.com" class="w-full rounded bg-surface-container border border-outline text-on-surface placeholder-on-surface-variant px-3.5 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="login-pass" class="font-label text-label-lg text-on-surface">Password</label>
+              <a href="#forgot" class="font-label text-label-sm text-primary hover:underline">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-pass" type="password" required value="••••••••••••" class="w-full rounded bg-surface-container border border-outline text-on-surface pl-3.5 pr-11 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" onclick="const p=document.getElementById(&#39;login-pass&#39;);p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" aria-label="Toggle password visibility" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="hidden rounded bg-danger-bg border border-danger/30 px-3.5 py-2.5 flex items-center gap-2 text-danger">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+            <span class="font-body text-body-md">Please enter a valid work email and password.</span>
+          </div>
+
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface-variant">Remember me on this device</span>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-primary-hover">
+            Sign In
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-outline text-center">
+          <p class="font-body text-body-md text-on-surface-variant">
+            Need a company workspace? <a href="#register" class="font-label text-label-lg text-primary hover:underline">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:5173/settings",
+  "title": "Access Restricted",
+  "text": true,
+  "hasRestrictedText": true,
+  "file": "docs/qa-screenshots/unauthorized-settings-1440.png"
+}

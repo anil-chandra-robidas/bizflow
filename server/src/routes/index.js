@@ -1,0 +1,40 @@
+import { Router } from 'express';
+import { getHealthStatus } from '../controllers/health.controller.js';
+import authRoutes from './auth.routes.js';
+import categoryRoutes from './category.routes.js';
+import customerRoutes from './customer.routes.js';
+import dashboardRoutes from './dashboard.routes.js';
+import inventoryRoutes from './inventory.routes.js';
+import productRoutes from './product.routes.js';
+import saleRoutes from './sale.routes.js';
+import supplierRoutes from './supplier.routes.js';
+import purchaseRoutes from './purchase.routes.js';
+import departmentRoutes from './department.routes.js';
+import employeeRoutes from './employee.routes.js';
+import financeRoutes from './finance.routes.js';
+import reportsRoutes from './reports.routes.js';
+import userRoutes from './user.routes.js';
+import roleRoutes from './role.routes.js';
+import settingsRoutes from './settings.routes.js';
+
+const router = Router();
+
+router.get('/health', getHealthStatus);
+router.use('/auth', authRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/customers', customerRoutes);
+router.use('/products', productRoutes);
+router.use('/inventory', inventoryRoutes);
+router.use('/sales', saleRoutes);
+router.use('/suppliers', supplierRoutes);
+router.use('/purchases',purchaseRoutes);
+router.use('/departments', departmentRoutes);
+router.use('/employees', employeeRoutes);
+router.use('/finance', financeRoutes);
+router.use('/reports', reportsRoutes);
+router.use('/users', userRoutes);
+router.use('/roles', roleRoutes);
+router.use('/settings', settingsRoutes);
+
+export default router;

@@ -1,0 +1,7 @@
+import { archiveSupplierService, createSupplier, getSupplierDetail, listSuppliers, updateSupplierService } from '../services/supplier.service.js';
+
+export async function fetchSuppliers(req,res,next){try{const data=await listSuppliers(req.companyId,req.query);res.status(200).json({success:true,data});}catch(e){next(e)}}
+export async function fetchSupplier(req,res,next){try{const data=await getSupplierDetail(req.companyId,Number(req.params.id));res.status(200).json({success:true,data});}catch(e){next(e)}}
+export async function createSupplierHandler(req,res,next){try{const data=await createSupplier(req.companyId,req.auth.userId,req.body,{ipAddress:req.ip,userAgent:req.get('user-agent')});res.status(201).json({success:true,message:'Supplier created successfully.',data:{supplier:data}});}catch(e){next(e)}}
+export async function updateSupplierHandler(req,res,next){try{const data=await updateSupplierService(req.companyId,req.auth.userId,Number(req.params.id),req.body,{ipAddress:req.ip,userAgent:req.get('user-agent')});res.status(200).json({success:true,data:{supplier:data}});}catch(e){next(e)}}
+export async function archiveSupplierHandler(req,res,next){try{const data=await archiveSupplierService(req.companyId,req.auth.userId,Number(req.params.id),{ipAddress:req.ip,userAgent:req.get('user-agent')});res.status(200).json({success:true,message:'Supplier archived successfully.',data});}catch(e){next(e)}}

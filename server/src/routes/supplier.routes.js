@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { authenticate,requireActiveMembership } from '../middlewares/auth.middleware.js';
+import { requirePermission } from '../middlewares/authorize.middleware.js';
+import { requireCompanyContext,rejectClientCompanyOverride } from '../middlewares/tenant.middleware.js';
+import { validateRequest } from '../middlewares/validate.middleware.js';
+import { archiveSupplierHandler,createSupplierHandler,fetchSupplier,fetchSuppliers,updateSupplierHandler } from '../controllers/supplier.controller.js';
+import { createSupplierValidator,listSuppliersValidator,supplierIdParamValidator,updateSupplierValidator } from '../validators/supplier.validator.js';
+const router=Router();
+router.use(authenticate,requireActiveMembership,requireCompanyContext,rejectClientCompanyOverride);
+router.get('/',requirePermission('suppliers:read'),listSuppliersValidator,validateRequest,fetchSuppliers);
+router.post('/',requirePermission('suppliers:create'),createSupplierValidator,validateRequest,createSupplierHandler);
+router.get('/:id',requirePermission('suppliers:read'),supplierIdParamValidator,validateRequest,fetchSupplier);
+router.put('/:id',requirePermission('suppliers:update'),updateSupplierValidator,validateRequest,updateSupplierHandler);
+router.delete('/:id',requirePermission('suppliers:delete'),supplierIdParamValidator,validateRequest,archiveSupplierHandler);
+export default router;

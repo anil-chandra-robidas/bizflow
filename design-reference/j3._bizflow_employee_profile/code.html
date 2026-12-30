@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J3. BizFlow — Employee Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#3730A3',
+        'sidebar': '#111827',
+        'on-sidebar': '#F8FAFC',
+        'on-sidebar-muted': '#94A3B8',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-variant': '#64748B',
+        'outline': '#E2E8F0',
+        'success': '#12853D',
+        'success-text': '#15803D',
+        'success-bg': '#DCFCE7',
+        'warning': '#A06707',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'danger': '#DC2626',
+        'danger-bg': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col border-r border-outline/10 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-[72px] px-5 flex items-center gap-3 border-b border-on-sidebar-muted/15">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span></span>
+        <div class="min-w-0"><div class="font-headline text-title-md text-on-sidebar leading-tight">BizFlow</div><div class="font-label text-label-sm text-on-sidebar-muted truncate">Enterprise ERP</div></div>
+      </div>
+      <nav aria-label="ERP Sidebar" class="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto">
+        <a href="../bizflow-dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+        <a href="../bizflow-products/ProductList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span><span>Products</span></a>
+        <a href="../bizflow-categories/CategoryList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span><span>Categories</span></a>
+        <a href="../bizflow-inventory/InventoryOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">warehouse</span><span>Inventory</span></a>
+        <a href="../bizflow-customers/CustomerList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span><span>Customers</span></a>
+        <a href="../bizflow-suppliers/SupplierList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span><span>Suppliers</span></a>
+        <a href="../bizflow-sales/SalesOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">point_of_sale</span><span>Sales</span></a>
+        <a href="../bizflow-purchases/PurchaseOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span><span>Purchases</span></a>
+        <a href="../bizflow-employees/EmployeeList.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span><span>Employees</span></a>
+        <a href="../bizflow-departments/DepartmentList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span><span>Departments</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span><span>Finance</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span><span>Reports</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span><span>User Management</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[72px] bg-surface-container border-b border-outline px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <a href="../bizflow-employees/EmployeeList.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span><span>Employees</span>
+          </a>
+          <span class="text-on-surface-variant">/</span>
+          <span class="font-mono text-mono-sm text-on-surface">EMP-0104</span>
+        </div>
+        <div class="pl-3 border-l border-outline flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-label text-label-sm">SJ</span>
+          <div class="hidden sm:block text-left"><div class="font-label text-label-lg text-on-surface leading-tight">Sarah Jenkins</div><div class="font-label text-label-sm text-on-surface-variant">Operations Admin</div></div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6">
+        <section class="bg-surface-container border border-outline rounded-md p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="w-14 h-14 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-headline text-headline-md">MV</span>
+            <div>
+              <div class="flex items-center gap-3">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Marcus Vance</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-bg text-success-text font-label text-label-sm">Active</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">Warehouse Supervisor · Warehouse &amp; Logistics · <span class="font-mono text-mono-sm text-on-surface">EMP-0104</span></p>
+            </div>
+          </div>
+          <a href="../bizflow-employees-add/AddEmployee.html" class="shrink-0 inline-flex items-center gap-2 rounded bg-surface-container border border-outline text-on-surface px-4 py-2 font-label text-label-lg hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span><span>Edit Profile</span>
+          </a>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Annual Compensation</span>
+            <div class="font-headline text-headline-md text-on-surface tabular-nums">$84,500</div>
+            <div class="font-body text-body-md text-on-surface-variant">Bi-weekly direct deposit</div>
+          </div>
+          <div class="bg-surface-container border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">PTO Balance</span>
+            <div class="font-headline text-headline-md text-on-surface tabular-nums">14.5 Days</div>
+            <div class="font-body text-body-md text-on-surface-variant">3.5 days used in 2026</div>
+          </div>
+          <div class="bg-surface-container border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Reports To</span>
+            <div class="font-title text-title-lg text-on-surface">Sarah Jenkins</div>
+            <div class="font-body text-body-md text-on-surface-variant">Operations Admin</div>
+          </div>
+        </section>
+
+        <section class="bg-surface-container border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <h2 class="font-title text-title-lg text-on-surface">Employment Details</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div><div class="font-label text-label-sm text-on-surface-variant">Work Email</div><div class="font-body text-body-md text-on-surface">m.vance@bizflow.io</div></div>
+            <div><div class="font-label text-label-sm text-on-surface-variant">Phone</div><div class="font-body text-body-md text-on-surface tabular-nums">(555) 391-4420</div></div>
+            <div><div class="font-label text-label-sm text-on-surface-variant">Hire Date</div><div class="font-body text-body-md text-on-surface tabular-nums">Mar 14, 2023</div></div>
+            <div><div class="font-label text-label-sm text-on-surface-variant">Primary Location</div><div class="font-body text-body-md text-on-surface">West Hub #1</div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

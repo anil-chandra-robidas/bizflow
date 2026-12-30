@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H5. BizFlow — Invoice Preview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-soft': '#EEF2FF',
+        'on-primary-soft': '#3730A3',
+        'sidebar': '#111827',
+        'on-sidebar': '#F8FAFC',
+        'on-sidebar-muted': '#94A3B8',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-variant': '#64748B',
+        'outline': '#E2E8F0',
+        'success': '#12853D',
+        'success-text': '#15803D',
+        'success-bg': '#DCFCE7',
+        'warning': '#A06707',
+        'warning-text': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'danger': '#DC2626',
+        'danger-bg': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 shrink-0 bg-sidebar text-on-sidebar flex-col border-r border-outline/10 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-[72px] px-5 flex items-center gap-3 border-b border-on-sidebar-muted/15">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span></span>
+        <div class="min-w-0"><div class="font-headline text-title-md text-on-sidebar leading-tight">BizFlow</div><div class="font-label text-label-sm text-on-sidebar-muted truncate">Enterprise ERP</div></div>
+      </div>
+      <nav aria-label="ERP Sidebar" class="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto">
+        <a href="../bizflow-dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+        <a href="../bizflow-products/ProductList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span><span>Products</span></a>
+        <a href="../bizflow-categories/CategoryList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span><span>Categories</span></a>
+        <a href="../bizflow-inventory/InventoryOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">warehouse</span><span>Inventory</span></a>
+        <a href="../bizflow-customers/CustomerList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span><span>Customers</span></a>
+        <a href="../bizflow-suppliers/SupplierList.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span><span>Suppliers</span></a>
+        <a href="../bizflow-sales/SalesOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">point_of_sale</span><span>Sales</span></a>
+        <a href="../bizflow-purchases/PurchaseOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span><span>Purchases</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span><span>Employees</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span><span>Departments</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span><span>Finance</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span><span>Reports</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span><span>User Management</span></a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/5 font-label text-label-lg"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span>Settings</span></a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[72px] bg-surface-container border-b border-outline px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <a href="../bizflow-sales-details/SaleDetails.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span><span>Sale Details</span>
+          </a>
+          <span class="text-on-surface-variant">/</span>
+          <span class="font-label text-label-lg text-on-surface font-semibold">Invoice Preview</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-2 rounded bg-primary text-on-primary px-4 py-2 font-label text-label-lg hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span><span>Send to Customer</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex justify-center">
+        <article class="w-full max-w-3xl bg-surface-container border border-outline rounded-md p-8 shadow-sm flex flex-col gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-outline">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span></span>
+              <div>
+                <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BizFlow Operations Inc.</h1>
+                <p class="font-body text-body-md text-on-surface-variant">420 Market Street, Suite 800, San Francisco, CA</p>
+              </div>
+            </div>
+            <div class="sm:text-right">
+              <div class="font-label text-label-sm text-on-surface-variant uppercase">Invoice</div>
+              <div class="font-mono text-title-lg text-on-surface">INV-2026-1048</div>
+              <div class="mt-1 inline-flex px-2.5 py-0.5 rounded-full bg-success-bg text-success-text font-label text-label-sm">Paid</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <div class="font-label text-label-sm text-on-surface-variant uppercase mb-1">Bill To</div>
+              <div class="font-title text-title-md text-on-surface">Northstar Logistics</div>
+              <div class="font-body text-body-md text-on-surface-variant">780 Harbor Blvd, Seattle, WA 98101</div>
+              <div class="font-body text-body-md text-on-surface-variant">ap@northstar.com</div>
+            </div>
+            <div class="sm:text-right flex flex-col gap-1">
+              <div class="font-body text-body-md text-on-surface-variant">Issue Date: <span class="text-on-surface tabular-nums">Dec 07, 2026</span></div>
+              <div class="font-body text-body-md text-on-surface-variant">Terms: <span class="text-on-surface">Net 30 Days</span></div>
+              <div class="font-body text-body-md text-on-surface-variant">Payment Method: <span class="text-on-surface">ACH Transfer</span></div>
+            </div>
+          </div>
+
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-y border-outline">
+              <tr>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface uppercase">Description</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface uppercase">Qty</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface uppercase">Unit Price</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface uppercase text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr>
+                <td class="px-4 py-3.5 font-title text-title-md">Wireless Barcode Scanner Pro</td>
+                <td class="px-4 py-3.5 font-body text-body-md tabular-nums">10</td>
+                <td class="px-4 py-3.5 font-body text-body-md tabular-nums">$240.00</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-right tabular-nums">$2,400.00</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-title text-title-md">Thermal Label Printer 4x6</td>
+                <td class="px-4 py-3.5 font-body text-body-md tabular-nums">4</td>
+                <td class="px-4 py-3.5 font-body text-body-md tabular-nums">$310.00</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-right tabular-nums">$1,240.00</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3.5 font-title text-title-md">Industrial RFID Reader Hub</td>
+                <td class="px-4 py-3.5 font-body text-body-md tabular-nums">2</td>
+                <td class="px-4 py-3.5 font-body text-body-md tabular-nums">$590.00</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-right tabular-nums">$1,180.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="flex justify-end pt-4 border-t border-outline">
+            <div class="w-full max-w-xs flex flex-col gap-2">
+              <div class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Subtotal</span><span class="text-on-surface tabular-nums">$4,820.00</span></div>
+              <div class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Tax (0% Exempt)</span><span class="text-on-surface tabular-nums">$0.00</span></div>
+              <div class="flex justify-between pt-2 border-t border-outline font-title text-title-lg text-on-surface"><span>Total Paid</span><span class="tabular-nums">$4,820.00</span></div>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,55 @@
+{
+  "login": {
+    "url": "http://127.0.0.1:5173/dashboard",
+    "token": true,
+    "body": "hub\nBizFlow\nEnterprise ERP\ndashboard\nDashboard\ninventory_2\nProducts\ncategory\nCategories\nwarehouse\nInventory\ngroups\nCustomers\nlocal_shipping\nSuppliers\npoint_of_sale\nSales\nshopping_cart\nPurchases\nbadge\nEmployees\napartment\nDepartments\naccount_balance\nFinance\nbar_chart\nReports\nmanage_accounts\nUser Management\nshield_person\nRoles & Permissions\nsettings\nSettings\nBizFlow Enterprise\nUSD • Super Admin\nBizFlow\n/\nDashboard\nsearch\napartment\nBizFlow Enterprise\nexpand_more\nnotifications\nhelp\nSJ\nSarah Jenkins\nS"
+  },
+  "originalCompanyName": "BizFlow Enterprise",
+  "originalProfilePhone": "+1 (555) 210-8801",
+  "evidence": [
+    {
+      "viewport": "desktop-1440",
+      "file": "docs/qa-screenshots/desktop-1440.png",
+      "url": "http://127.0.0.1:5173/settings",
+      "title": "Workspace Settings",
+      "horizontalOverflow": false,
+      "brokenImages": 0,
+      "requiredSections": {
+        "company": true,
+        "profile": true,
+        "security": true
+      }
+    },
+    {
+      "viewport": "tablet-768",
+      "file": "docs/qa-screenshots/tablet-768.png",
+      "url": "http://127.0.0.1:5173/settings",
+      "title": "Workspace Settings",
+      "horizontalOverflow": false,
+      "brokenImages": 0,
+      "requiredSections": {
+        "company": true,
+        "profile": true,
+        "security": true
+      }
+    },
+    {
+      "viewport": "mobile-375",
+      "file": "docs/qa-screenshots/mobile-375.png",
+      "url": "http://127.0.0.1:5173/settings",
+      "title": "Workspace Settings",
+      "horizontalOverflow": false,
+      "brokenImages": 0,
+      "requiredSections": {
+        "company": true,
+        "profile": true,
+        "security": true
+      }
+    }
+  ],
+  "companySave": true,
+  "profileSave": true,
+  "wrongPasswordError": true,
+  "mismatchError": true,
+  "unauthenticatedRedirect": "/login"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "bizflow-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BizFlow Enterprise ERP Management System",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "db:migrate": "npm --prefix server run db:migrate",
+    "db:migrate:status": "npm --prefix server run db:migrate:status",
+    "db:migrate:validate": "npm --prefix server run db:migrate:validate",
+    "db:seed": "npm --prefix server run db:seed",
+    "db:seed:validate": "npm --prefix server run db:seed:validate",
+    "db:bootstrap-admin": "npm --prefix server run db:bootstrap-admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
