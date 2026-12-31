@@ -8,12 +8,14 @@ const serverEnvPath = path.resolve(__dirname, '../../.env');
 
 dotenv.config({ path: serverEnvPath });
 
+const nodeEnv = process.env.NODE_ENV || 'development';
+
 const env = {
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   port: Number(process.env.PORT) || 5000,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   db: {
-    connectionString: process.env.DATABASE_URL || '',
+    connectionString: nodeEnv === 'development' ? '' : process.env.DATABASE_URL || '',
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT) || 5432,
     database: process.env.DB_NAME || 'bizflow_erp',
@@ -26,6 +28,20 @@ const env = {
     expiresIn: process.env.JWT_EXPIRES_IN || '1d',
   },
 };
+
+if (env.nodeEnv === 'development') {
+  const localDatabaseHosts = new Set(['localhost', '127.0.0.1', '::1']);
+  if (!localDatabaseHosts.has(env.db.host.toLowerCase())) {
+    throw new Error(
+      'Development DB_HOST must be localhost, 127.0.0.1, or ::1; remote databases are not allowed.',
+    );
+  }
+  if (process.env.DATABASE_URL) {
+    console.warn(
+      'Ignoring DATABASE_URL in development; using DB_HOST, DB_PORT, DB_NAME, DB_USER, and DB_PASSWORD.',
+    );
+  }
+}
 
 if (env.nodeEnv === 'production') {
   const configurationErrors = [];

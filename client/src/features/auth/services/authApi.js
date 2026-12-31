@@ -1,4 +1,5 @@
 import apiClient from '../../../services/apiClient.js';
+import { parseLoginResponse } from './loginResponse.js';
 
 export function extractApiErrorMessage(error, fallbackMessage = 'An unexpected error occurred.') {
   const data = error?.response?.data;
@@ -9,8 +10,8 @@ export function extractApiErrorMessage(error, fallbackMessage = 'An unexpected e
 }
 
 export async function loginRequest({ email, password }) {
-  const { data } = await apiClient.post('/auth/login', { email, password });
-  return data.data;
+  const response = await apiClient.post('/auth/login', { email, password });
+  return parseLoginResponse(response?.data);
 }
 
 export async function selectCompanyRequest({ selectionToken, companyId }) {

@@ -1,6 +1,19 @@
 import env from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
 
+const DATABASE_CONNECTION_ERROR_CODES = new Set([
+  'ECONNABORTED',
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'EAI_AGAIN',
+  'ENETUNREACH',
+  'ENOTFOUND',
+  'ETIMEDOUT',
+  'EHOSTUNREACH',
+  '53300',
+  '57P01',
+]);
+
 export function notFoundHandler(req, _res, next) {
   next(new AppError(`Route not found: ${req.method} ${req.originalUrl}`, 404));
 }
@@ -20,6 +33,18 @@ export function errorHandler(err, _req, res, _next) {
   } else if (err.code === '23514' || err.code === '22P02') {
     statusCode = 400;
     message = 'Invalid data value or constraint violation.';
+  } else if (err.code === '42P01' || err.code === '42703' || err.code === '3F000') {
+    statusCode = 503;
+    message = 'The database schema is incomplete. Apply pending BizFlow migrations and try again.';
+  } else if (
+    DATABASE_CONNECTION_ERROR_CODES.has(err.code) ||
+    (typeof err.code === 'string' && err.code.startsWith('08'))
+  ) {
+    statusCode = 503;
+    message = 'The database is temporarily unavailable. Please try again shortly.';
+  } else if (err.code === '28P01' || err.code === '3D000') {
+    statusCode = 503;
+    message = 'Database configuration is invalid. Please contact your system administrator.';
   }
 
   if (statusCode >= 500 && env.nodeEnv !== 'test') {

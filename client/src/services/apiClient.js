@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { getAccessToken } from '../features/auth/utils/tokenStorage.js';
 
+const PRODUCTION_API_BASE_URL = 'https://bizflow-1-1zxn.onrender.com/api';
 let unauthorizedHandler = null;
 
 export function setUnauthorizedHandler(handler) {
@@ -8,7 +9,9 @@ export function setUnauthorizedHandler(handler) {
 }
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.PROD ? PRODUCTION_API_BASE_URL : '/api'),
   headers: {
     'Content-Type': 'application/json',
   },

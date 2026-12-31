@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url';
 import env from '../config/env.js';
 import { closePool, pool } from '../config/db.js';
 import { formatPgError, REQUIRED_TABLES } from './schemaConstants.js';
+import {
+  assertProductionDatabaseIdentity,
+  requireProductionMigrationOptIn,
+} from './migrationSafety.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -181,15 +185,13 @@ async function printStatus(migrations) {
 }
 
 async function applyMigrations(migrations, { forceProduction }) {
-  if (
-    env.nodeEnv === 'production' &&
-    !forceProduction &&
-    process.env.ALLOW_PRODUCTION_MIGRATION !== 'true'
-  ) {
-    throw new Error(
-      'Refusing to execute migrations automatically in NODE_ENV=production. Pass --force-production or set ALLOW_PRODUCTION_MIGRATION=true after taking a backup.',
-    );
-  }
+  const verifyProductionTarget = requireProductionMigrationOptIn({
+    connectionString: env.db.connectionString,
+    fallbackHost: env.db.host,
+    nodeEnv: env.nodeEnv,
+    forceProduction,
+    allowProductionMigration: process.env.ALLOW_PRODUCTION_MIGRATION,
+  });
 
   const offlineErrors = validateMigrationFilesOffline(migrations);
   if (offlineErrors.length > 0) {
@@ -202,6 +204,10 @@ async function applyMigrations(migrations, { forceProduction }) {
   try {
     await client.query('SELECT pg_advisory_lock($1)', [ADVISORY_LOCK_ID]);
     lockAcquired = true;
+
+    if (verifyProductionTarget) {
+      await assertProductionDatabaseIdentity(client, env.db.connectionString);
+    }
 
     await ensureMigrationsTable(client);
 

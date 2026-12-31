@@ -112,21 +112,41 @@ Example configuration:
 
 ```env
 PORT=5000
-DATABASE_URL=postgresql://username:password@localhost:5432/bizflow_erp
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=bizflow_erp
+DB_USER=postgres
+DB_PASSWORD=your_local_postgres_password
+DB_SSL=false
 JWT_SECRET=your_secure_secret
 ```
 
-Use your actual project environment variable names and never commit real credentials.
+In development, BizFlow ignores `DATABASE_URL` and only accepts a loopback `DB_HOST`. This prevents a local server from connecting to Neon even if a production URL remains in `server/.env`. Never commit real credentials.
 
 ### 4. Configure PostgreSQL
 
-Create a PostgreSQL database:
+For a fresh, isolated local setup, create `bizflow_erp` on local PostgreSQL:
 
-```sql
-CREATE DATABASE bizflow_erp;
+```powershell
+createdb --host=127.0.0.1 --port=5432 --username=postgres bizflow_erp
 ```
 
-Configure the database connection and apply the project's database migrations before starting the application.
+Before applying migrations or seed data, verify the connection target:
+
+```powershell
+psql --host=127.0.0.1 --port=5432 --username=postgres --dbname=bizflow_erp -c "SELECT current_database(), inet_server_addr(), inet_server_port();"
+```
+
+Proceed only when the result is `bizflow_erp` on a loopback address. Then, from the project root, initialize a fresh local database:
+
+```powershell
+npm run db:migrate
+npm run db:seed
+```
+
+Do not rerun the seed against a local database containing data you need to preserve; it upserts the public demo account and membership. Never run these commands with `NODE_ENV=production`.
 
 ### 5. Run the Application
 
